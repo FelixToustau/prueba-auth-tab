@@ -16,6 +16,7 @@
     <h2>Mock Login</h2>
     <p>Presioná el botón para simular un login exitoso y redirigir al callback.</p>
     <div class="meta" id="params"></div>
+    
     <button id="loginBtn">Login OK</button>
   </div>
 
@@ -25,17 +26,27 @@
       return params.get(name);
     }
 
+    // Extraemos los parámetros de la URL o usamos valores por defecto
     const clientId = getParam('client_id') || 'demo-client';
+    // Extraemos los parámetros de la URL o usamos valores por defecto
+    const channelId = getParam('channel_id') || 'demo-channel';
+    // Para la redirección, usamos el valor del parámetro o un esquema personalizado por defecto de acuerdo al channel
     const redirectTo = getParam('redirect_to') || 'yourapp://auth/callback';
+    // El estado es opcional, pero si se proporciona, debería ser incluido en la redirección para proteger contra CSRF
     const state = getParam('state') || '';
 
-    document.getElementById('params').textContent = `client_id=${clientId} | redirect=${redirectTo} | state=${state}`;
+
+    document.getElementById('params').textContent = `client_id=${clientId} | redirect=${redirectTo} | channel_id=${channelId}`;
 
     document.getElementById('loginBtn').addEventListener('click', () => {
-      const code = 'mockCode123';
+
+      // Aqui simulamos la redirección al callback con el código de autorización (DSS, DSS2 o token para validación posterior)
+      const code = 'mock_auth_code_12345_DSS';
       const separator = redirectTo.includes('?') ? '&' : '?';
+      // Una vez recibda la autenticación exitosa, redirigimos al callback con el código y el estado (si se proporcionó)
       window.location.href = `${redirectTo}${separator}code=${code}&state=${encodeURIComponent(state)}`;
     });
+
   </script>
 </body>
 </html>
