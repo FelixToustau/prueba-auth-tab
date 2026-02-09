@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mock Auth</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 24px; background: #f5f5f5; }
+    .card { max-width: 420px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    button { padding: 12px 16px; margin-top: 12px; width: 100%; font-size: 16px; }
+    .meta { color: #555; font-size: 14px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Mock Login</h2>
+    <p>Presioná el botón para simular un login exitoso y redirigir al callback.</p>
+    <div class="meta" id="params"></div>
+    <button id="loginBtn">Login OK</button>
+  </div>
+
+  <script>
+    function getParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    const clientId = getParam('client_id') || 'demo-client';
+    const redirectTo = getParam('redirect_to') || 'yourapp://auth/callback';
+    const state = getParam('state') || '';
+
+    document.getElementById('params').textContent = `client_id=${clientId} | redirect=${redirectTo} | state=${state}`;
+
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      const code = 'mockCode123';
+      const separator = redirectTo.includes('?') ? '&' : '?';
+      window.location.href = `${redirectTo}${separator}code=${code}&state=${encodeURIComponent(state)}`;
+    });
+  </script>
+</body>
+</html>
